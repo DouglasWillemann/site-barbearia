@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração - Barbearia do Careca</title>
+</head>
+
+<body>
+    <main>
+        <h1>Agenda da barbearia</h1>
+        <p>Aqui estão todos os agendamentos:</p>
+
+        <!-- Lista de agendamentos -->
+        <form action="">
+            <label for="data">Data:</label>
+            <input type="date" name="data" id="data">
+
+            <label for="barbeiro">Barbeiro:</label>
+            <select name="barbeiro" id="barbeiro">
+                <option value="">Todos </option>
+                <option value="joao">João</option>
+                <option value="pedro">Pedro</option>
+                <option value="carlos">Carlos</option>
+            </select>
+            <button type="submit">Filtrar</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Telefone</th>
+                    <th>Serviço</th>
+                    <th>Barbeiro</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Aqui você pode adicionar os agendamentos dinamicamente -->
+                <tr>
+                    <td>João Silva</td>
+                    <td>(11) 99999-9999</td>
+                    <td>Corte</td>
+                    <td>João</td>
+                    <td>01/01/2027</td>
+                    <td>10:00</td>
+                    <td>Confirmado</td>
+                    <td>
+                        <button type="button">Confirmar</button>
+                        <button type="button">Cancelar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>João Silva</td>
+                    <td>(11) 99999-9999</td>
+                    <td>Barba</td>
+                    <td>pedro</td>
+                    <td>01/01/2027</td>
+                    <td>11:00</td>
+                    <td>Confirmado</td>
+                    <td>
+                        <button type="button">Confirmar</button>
+                        <button type="button">Cancelar</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Maria Souza</td>
+                    <td>(11) 88888-8888</td>
+                    <td>Barba e Cabelo</td>
+                    <td>carlos</td>
+                    <td>02/01/2027</td>
+                    <td>11:00</td>
+                    <td>Pendente</td>
+                    <td>
+                        <button type="button">Confirmar</button>
+                        <button type="button">Cancelar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p><a href="login.html">Sair</a></p>
+    </main>
+
+</body>
+
+</html>
