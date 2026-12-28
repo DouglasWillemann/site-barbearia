@@ -1,0 +1,26 @@
+:root {
+    --fundo: #121212;
+    --cartao: #1E1E1E;
+    --dourado: #c9a227;
+    --texto: #f5f0e6;
+    --texto-fraco: #b8b0a0;
+}
+
+/* Fundo da página */
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 24px;
+}
+
+/* O cartão central onde fica o conteúdo */
+main {
+    background-color: var(--cartao);
+    padding: 32px;
+    border-radius: 12px;
+    max-width: 580px;
+    margin: 40px auto;
+    border: 1px solid var(--dourado);
+}
