@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento - Barbearia do Careca</title>
+</head>
+<body>
+    <h1>Agendar horário</h1>
+
+    <!--FORMULÁRIO DE AGENDAMENTO-->
+    <form action="">
+        <!--SERVIÇO-->
+        <select name="servico" id="servico" required>
+            <option value="">Selecione um serviço</option>
+            <option value="corte">Corte de cabelo</option>
+            <option value="barba">Barba</option>
+            <option value="combo">Combo (corte + barba)</option>
+        </select>
+        <!--BARBEIRO-->
+        <select name="barbeiro" id="barbeiro" required>
+            <option value="">Selecione um barbeiro</option>
+            <option value="joao">João</option>
+            <option value="pedro">Pedro</option>
+            <option value="carlos">Carlos</option>
+        </select>
+
+        <!--DATA-->
+        <label for="data">Data</label>
+        <input type="date" name="data" id="data" required>
+        <!--HORA-->
+        <label for="hora">Hora</label>
+        <select name="hora" id="hora">
+            <option value="">Selecione um horário</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+        </select>
+        <!--BOTÃO DE AGENDAR-->
+        <button type="submit">Agendar</button>
+    </form>
+    <p><a href="meus-agendamentos.html">Meus agendamentos</a></p>
+</body>
+</html>
