@@ -172,8 +172,35 @@ app.get('/', (req, res) => {
 app.post('/cadastro', (req, res) => {
 
   const { nome, telefone, email, senha, confirmarSenha } = req.body;
+  const nomeLimpo = (nome || '').trim();
+  const telefoneLimpo = (telefone || '').replace(/\D/g, '');
+  const emailLimpo = (email || '').trim().toLowerCase();
+
+  if (nomeLimpo.length < 3) {
+    return res.send('Informe seu nome. <a href="/cadastro.html">Voltar</a>');
+  }
+
+  if (![10, 11].includes(telefoneLimpo.length)) {
+
+    return res.send('Informe um telefone válido com DDD. <a href="/cadastro.html">Voltar</a>');
+
+  }
 
 
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailLimpo)) {
+
+    return res.send('Informe um e-mail válido. <a href="/cadastro.html">Voltar</a>');
+
+  }
+
+
+
+  if (!senha || senha.length < 6) {
+
+    return res.send('A senha precisa ter pelo menos 6 caracteres. <a href="/cadastro.html">Voltar</a>');
+
+  }
 
   if (senha !== confirmarSenha) {
 
@@ -189,7 +216,7 @@ app.post('/cadastro', (req, res) => {
 
       'INSERT INTO usuarios (nome, telefone, email, senha) VALUES (?, ?, ?, ?)'
 
-    ).run(nome, telefone, email, gerarHash(senha));
+    ).run(nomeLimpo, telefoneLimpo, emailLimpo, gerarHash(senha));
 
     res.redirect('/login.html');
 
@@ -208,6 +235,7 @@ app.post('/cadastro', (req, res) => {
 app.post('/login', (req, res) => {
 
   const { email, senha } = req.body;
+  const emailLimpo = (email || '').trim().toLowerCase();
 
 
 
@@ -215,7 +243,7 @@ app.post('/login', (req, res) => {
 
     'SELECT * FROM usuarios WHERE email = ?'
 
-  ).get(email);
+  ).get(emailLimpo);
 
 
 
