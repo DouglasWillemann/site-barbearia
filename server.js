@@ -54,11 +54,11 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(session({
 
-    secret: 'barbearia-do-careca-segredo',
+  secret: 'barbearia-do-careca-segredo',
 
-    resave: false,
+  resave: false,
 
-    saveUninitialized: false
+  saveUninitialized: false
 
 }));
 
@@ -68,62 +68,62 @@ app.use(session({
 
 function exigirLogin(req, res, next) {
 
-    if (!req.session.usuarioId) {
+  if (!req.session.usuarioId) {
 
-        return res.redirect('/login.html');
+    return res.redirect('/login.html');
 
-    }
-    if (req.session.perfil === 'admin') {
+  }
+  if (req.session.perfil === 'admin') {
 
-        return res.redirect('/agendamento.html');
+    return res.redirect('/agendamento.html');
 
     next();
 
-}
+  }}
 
 
 
-function exigirAdmin(req, res, next) {
+  function exigirAdmin(req, res, next) {
 
     if (req.session.perfil !== 'admin') {
 
-        return res.redirect('/login.html');
+      return res.redirect('/login.html');
 
     }
 
     next();
 
-}
+  }
 
 
 
-app.get('/agendamento.html', exigirLogin);
+  app.get('/agendamento.html', exigirLogin);
 
-app.get('/meus-agendamentos.html', exigirLogin);
+  app.get('/meus-agendamentos.html', exigirLogin);
 
-app.get('/admin.html', exigirAdmin);
-
-
-
-// 7. Serve os arquivos desta pasta (html, css...)
-
-app.use(express.static(__dirname));
+  app.get('/admin.html', exigirAdmin);
 
 
 
-// 8. Página inicial manda pro login
+  // 7. Serve os arquivos desta pasta (html, css...)
 
-app.get('/', (req, res) => {
+  app.use(express.static(__dirname));
+
+
+
+  // 8. Página inicial manda pro login
+
+  app.get('/', (req, res) => {
 
     res.redirect('/login.html');
 
-});
+  });
 
 
 
-// 9. Recebe o cadastro e salva no banco
+  // 9. Recebe o cadastro e salva no banco
 
-app.post('/cadastro', (req, res) => {
+  app.post('/cadastro', (req, res) => {
 
     const { nome, telefone, email, senha, confirmarSenha } = req.body;
 
@@ -131,7 +131,7 @@ app.post('/cadastro', (req, res) => {
 
     if (senha !== confirmarSenha) {
 
-        return res.send('As senhas não conferem. <a href="/cadastro.html">Voltar</a>');
+      return res.send('As senhas não conferem. <a href="/cadastro.html">Voltar</a>');
 
     }
 
@@ -139,27 +139,27 @@ app.post('/cadastro', (req, res) => {
 
     try {
 
-        db.prepare(
+      db.prepare(
 
-            'INSERT INTO usuarios (nome, telefone, email, senha) VALUES (?, ?, ?, ?)'
+        'INSERT INTO usuarios (nome, telefone, email, senha) VALUES (?, ?, ?, ?)'
 
-        ).run(nome, telefone, email, senha);
+      ).run(nome, telefone, email, senha);
 
-        res.redirect('/login.html');
+      res.redirect('/login.html');
 
     } catch (erro) {
 
-        res.send('Esse e-mail já está cadastrado. <a href="/cadastro.html">Voltar</a>');
+      res.send('Esse e-mail já está cadastrado. <a href="/cadastro.html">Voltar</a>');
 
     }
 
-});
+  });
 
 
 
-// 10. Confere e-mail e senha; se bater, cria a sessão
+  // 10. Confere e-mail e senha; se bater, cria a sessão
 
-app.post('/login', (req, res) => {
+  app.post('/login', (req, res) => {
 
     const { email, senha } = req.body;
 
@@ -167,7 +167,7 @@ app.post('/login', (req, res) => {
 
     const usuario = db.prepare(
 
-        'SELECT * FROM usuarios WHERE email = ?'
+      'SELECT * FROM usuarios WHERE email = ?'
 
     ).get(email);
 
@@ -175,7 +175,7 @@ app.post('/login', (req, res) => {
 
     if (!usuario || usuario.senha !== senha) {
 
-        return res.send('E-mail ou senha incorretos. <a href="/login.html">Voltar</a>');
+      return res.send('E-mail ou senha incorretos. <a href="/login.html">Voltar</a>');
 
     }
 
@@ -189,36 +189,36 @@ app.post('/login', (req, res) => {
 
     if (usuario.perfil === 'admin') {
 
-        res.redirect('/admin.html');
+      res.redirect('/admin.html');
 
     } else {
 
-        res.redirect('/agendamento.html');
+      res.redirect('/agendamento.html');
 
     }
 
-});
+  });
 
 
 
-// 11. Encerra a sessão
+  // 11. Encerra a sessão
 
-app.get('/sair', (req, res) => {
+  app.get('/sair', (req, res) => {
 
     req.session.destroy(() => {
 
-        res.redirect('/login.html');
+      res.redirect('/login.html');
 
     });
 
-});
+  });
 
 
 
-// 12. Liga o servidor na porta 3000
+  // 12. Liga o servidor na porta 3000
 
-app.listen(3000, () => {
+  app.listen(3000, () => {
 
     console.log('Servidor rodando em http://localhost:3000');
 
-});
+  });
