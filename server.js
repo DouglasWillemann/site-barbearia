@@ -42,12 +42,28 @@ db.exec(`
 
 `);
 
+// hash de senha >> impressão digital.
+
+const crypto = require('crypto');
+
+function gerarHash(senha) {
+  const sal = crypto.randomBytes(16).toString('hex');
+  const hasc = crypto.scryptSync(senha, sal, 64).toString('hex');
+  return sal + ':' + hasc;
+}
+
+function conferirSenha(senha, guardada) {
+  if (!guardada.includes(':')) return false;
+  const [sal, hasc] = guardada.split(':');
+  const tentativa = crypto.scryptSync(senha, sal, 64);
+  return crypto.timingSafeEqual(Buffer.from(hasc, 'hex'), tentativa);
+}
 
 
 // 4. Permite ler os dados enviados pelos formulários
 
 app.use(express.urlencoded({ extended: true }));
-
+  
 
 
 // 5. Sessão: o "crachá" que mantém o usuário logado entre as páginas
@@ -68,13 +84,13 @@ app.use(session({
 
 function exigirLogin(req, res, next) {
 
-    if (!req.session.usuarioId) {
+  if (!req.session.usuarioId) {
 
-        return res.redirect('/login.html');
+    return res.redirect('/login.html');
 
-    }
+  }
 
-    next();
+  next();
 
 }
 
@@ -82,19 +98,19 @@ function exigirLogin(req, res, next) {
 
 function exigirAdmin(req, res, next) {
 
-    if (!req.session.usuarioId) {
+  if (!req.session.usuarioId) {
 
-        return res.redirect('/login.html');
+    return res.redirect('/login.html');
 
-    }
+  }
 
-    if (req.session.perfil !== 'admin') {
+  if (req.session.perfil !== 'admin') {
 
-        return res.redirect('/agendamento.html');
+    return res.redirect('/agendamento.html');
 
-    }
+  }
 
-    next();
+  next();
 
 }
 
@@ -145,7 +161,7 @@ app.post('/cadastro', (req, res) => {
 
       'INSERT INTO usuarios (nome, telefone, email, senha) VALUES (?, ?, ?, ?)'
 
-    ).run(nome, telefone, email, senha);
+    ).run(nome, telefone, email, gerarHash(senha));
 
     res.redirect('/login.html');
 
@@ -175,7 +191,7 @@ app.post('/login', (req, res) => {
 
 
 
-  if (!usuario || usuario.senha !== senha) {
+  if (!usuario || !conferirSenha(senha, usuario.senha)) {
 
     return res.send('E-mail ou senha incorretos. <a href="/login.html">Voltar</a>');
 
@@ -214,6 +230,7 @@ app.get('/sair', (req, res) => {
   });
 
 });
+
 
 
 
