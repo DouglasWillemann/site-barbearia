@@ -287,10 +287,29 @@ app.post('/api/meus-agendamentos/:id/cancelar', exigirLogin, (req, res) => {
 
 //Lista todos os agendamentos para o admin
 app.get('/api/admin/agendamentos', exigirAdmin, (req, res) => {
-  const lista = db.prepare(
-    'SELECT agendamentos.*, usuarios.nome AS cliente, usuarios.telefone FROM agendamentos JOIN usuarios ON usuarios.id = agendamentos.usuario_id ORDER BY data, hora'
-  ).all();
+  const { data, barbeiro } = req.query;
+  const condicoes = [];
+  const parametros = [];
 
+  if (data) {
+    condicoes.push('agendamentos.data = ?');
+    parametros.push(data);
+  }
+
+  if (barbeiro) {
+    condicoes.push('agendamentos.barbeiro = ?');
+    parametros.push(barbeiro);
+  }
+
+  const onde = condicoes.length > 0 ? 'WHERE ' + condicoes.join(' AND ') : '';
+
+ const lista = db.prepare(
+  `SELECT agendamentos.*, usuarios.nome AS cliente, usuarios.telefone
+   FROM agendamentos
+   JOIN usuarios ON usuarios.id = agendamentos.usuario_id
+   ${onde}
+   ORDER BY data, hora`
+).all(...parametros);
   res.json(lista);
 });
 

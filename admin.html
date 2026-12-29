@@ -14,7 +14,7 @@
         <p>Aqui estão todos os agendamentos:</p>
 
         <!-- Filtro de agendamentos -->
-        <form action="">
+        <form id="filtro">
             <label for="data">Data:</label>
             <input type="date" name="data" id="data">
 
@@ -49,24 +49,33 @@
         <p><a href="/sair">Sair</a></p>
     </main>
 
-    <script>
-        const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
-        const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
-        const nomesStatus = { confirmado: 'Confirmado', concluido: 'Concluído', cancelado: 'Cancelado' };
+<script>
+    const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
+    const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
+    const nomesStatus = { confirmado: 'Confirmado', concluido: 'Concluído', cancelado: 'Cancelado' };
 
-        function alterarStatus(id, acao) {
-            const texto = acao === 'concluir' ? 'Concluir esse agendamento?' : 'Cancelar esse agendamento?';
-            if (!confirm(texto)) return;
+    function alterarStatus(id, acao) {
+        const texto = acao === 'concluir' ? 'Concluir esse agendamento?' : 'Cancelar esse agendamento?';
+        if (!confirm(texto)) return;
 
-            fetch('/api/admin/agendamentos/' + id + '/' + acao, { method: 'POST' })
-                .then(resposta => resposta.json())
-                .then(() => location.reload());
-        }
+        fetch('/api/admin/agendamentos/' + id + '/' + acao, { method: 'POST' })
+            .then(resposta => resposta.json())
+            .then(() => location.reload());
+    }
 
-        fetch('/api/admin/agendamentos')
+    function carregarAgendamentos() {
+        const data = document.getElementById('data').value;
+        const barbeiro = document.getElementById('barbeiro').value;
+
+        const parametros = new URLSearchParams();
+        if (data) parametros.set('data', data);
+        if (barbeiro) parametros.set('barbeiro', barbeiro);
+
+        fetch('/api/admin/agendamentos?' + parametros)
             .then(resposta => resposta.json())
             .then(lista => {
                 const corpo = document.getElementById('lista-agendamentos');
+                corpo.innerHTML = '';
 
                 if (lista.length === 0) {
                     corpo.innerHTML = '<tr><td colspan="8">Nenhum agendamento encontrado.</td></tr>';
@@ -113,7 +122,15 @@
                     corpo.appendChild(linha);
                 }
             });
-    </script>
+    }
+
+    document.getElementById('filtro').addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        carregarAgendamentos();
+    });
+
+    carregarAgendamentos();
+</script>
 </body>
 
 </html>
