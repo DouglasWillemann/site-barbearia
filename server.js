@@ -42,6 +42,34 @@ db.exec(`
 
 `);
 
+//tabela agendamento : um cliente, um barbeiro, um horário e uma dat
+db.exec(`
+  CREATE TABLE IF NOT EXISTS agendamentos (
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+
+        servico TEXT NOT NULL,
+
+        barbeiro TEXT NOT NULL,
+
+        data TEXT NOT NULL,
+
+        hora TEXT NOT NULL,
+
+        status TEXT NOT NULL DEFAULT 'confirmado'
+
+    )
+
+`);
+
+//trava para não ter dois agendamentos no mesmo horário para o mesmo barbeiro
+db.exec(`
+  CREATE UNIQUE INDEX IF NOT EXISTS trava_horario on agendamentos(barbeiro, data, hora)
+  WHERE status = 'confirmado'
+`);
+
 // hash de senha >> impressão digital.
 
 const crypto = require('crypto');
@@ -217,8 +245,37 @@ app.post('/login', (req, res) => {
 
 });
 
+app.post('/agendar', exigirLogin, (req, res) => {
+  const { servico, barbeiro, data, hora } = req.body;
+
+  try {
+     db.prepare(
+
+            'INSERT INTO agendamentos (usuario_id, servico, barbeiro, data, hora) VALUES (?, ?, ?, ?, ?)'
+
+        ).run(req.session.usuarioId, servico, barbeiro, data, hora);
 
 
+
+        res.redirect('/meus-agendamentos.html');
+
+    } catch (erro) {
+
+        res.send('Esse horário já está ocupado para esse barbeiro. <a href="/agendamento.html">Escolher outro</a>');
+
+    }
+
+});
+
+//entrega os agendamentos do usuário logado
+
+app.get('/api/meus-agendamentos', exigirLogin, (req, res) => {
+    const lista = db.prepare(
+        'SELECT * FROM agendamentos WHERE usuario_id = ? ORDER BY data, hora'
+    ).all(req.session.usuarioId);
+
+    res.json(lista);
+});
 // 11. Encerra a sessão
 
 app.get('/sair', (req, res) => {

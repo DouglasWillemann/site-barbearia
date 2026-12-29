@@ -11,10 +11,10 @@
         <h1>Agendar horário</h1>
 
         <!--FORMULÁRIO DE AGENDAMENTO-->
-        <form action="">
+        <form action="/agendar" method="post">
             <!--SERVIÇO-->
             <label for="servico">Serviço:</label>
-            <select for="servico" name="servico" id="servico" value="" required>
+            <select name="servico" id="servico"  required>
                 <option value="">Selecione um serviço</option>
                 <option value="corte">Corte</option>
                 <option value="barba">Barba</option>
@@ -22,7 +22,7 @@
             </select>
             <!--BARBEIRO-->
             <label for="barbeiro">Barbeiro:</label>
-            <select for="barbeiro" name="barbeiro" id="barbeiro" value="" required>
+            <select name="barbeiro" id="barbeiro"  required>
                 <option value="">Selecione um barbeiro</option>
                 <option value="joao">João</option>
                 <option value="pedro">Pedro</option>
@@ -34,12 +34,11 @@
             <input type="date" name="data" id="data" required>
             <!--HORA-->
             <label for="hora">Hora:</label>
-            <select name="hora" id="hora" value="" required>
+            <select name="hora" id="hora" required>
                 <option value="">Selecione um horário</option>
                 <option value="09:00">09:00</option>
                 <option value="10:00">10:00</option>
                 <option value="11:00">11:00</option>
-                <option value="12:00">12:00</option>
                 <option value="13:00">13:00</option>
                 <option value="14:00">14:00</option>
                 <option value="15:00">15:00</option>

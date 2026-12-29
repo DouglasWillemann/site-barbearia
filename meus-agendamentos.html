@@ -24,32 +24,46 @@
                     <th>Ações</th>
                 </tr>
             </thead>
-            <tbody>
-                <!-- Exemplo de agendamento -->
-                <tr>
-                    <td>Corte</td>
-                    <td>João</td>
-                    <td>02/01/2027</td>
-                    <td>10:00</td>
-                    <td>Confirmado</td>
-                    <td><button type="button">Cancelar</button></td>
-                </tr>
-                <tr>
-                    <td>Barba</td>
-                    <td>Pedro</td>
-                    <td>02/01/2027</td>
-                    <td>11:00</td>
-                    <td>Confirmado</td>
-                    <td><button type="button">Cancelar</button></td>
-                </tr>
+            <tbody id="lista-agendamentos">
+                <!-- Os agendamentos serão preenchidos aqui via JavaScript -->
+
             </tbody>
+       
         </table>
         <!-- Adicione mais agendamentos aqui -->
 
         <p><a href="agendamento.html">Agendar novo horário</a></p>
-        <p><a href="login.html">Sair</a></p>
+        <p><a href="/sair">Sair</a></p>
 
     </main>
+<script>
+    const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
+    const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
+
+    fetch('/api/meus-agendamentos')
+        .then(resposta => resposta.json())
+        .then(lista => {
+            const corpo = document.getElementById('lista-agendamentos');
+
+            if (lista.length === 0) {
+                corpo.innerHTML = '<tr><td colspan="6">Você ainda não tem agendamentos.</td></tr>';
+                return;
+            }
+
+            for (const agendamento of lista) {
+                const [ano, mes, dia] = agendamento.data.split('-');
+                const linha = document.createElement('tr');
+                linha.innerHTML =
+                    '<td>' + nomesServico[agendamento.servico] + '</td>' +
+                    '<td>' + nomesBarbeiro[agendamento.barbeiro] + '</td>' +
+                    '<td>' + dia + '/' + mes + '/' + ano + '</td>' +
+                    '<td>' + agendamento.hora + '</td>' +
+                    '<td>' + agendamento.status + '</td>' +
+                    '<td></td>';
+                corpo.appendChild(linha);
+            }
+        });
+</script>
 
 </body>
 
