@@ -28,7 +28,7 @@
                 <!-- Os agendamentos serão preenchidos aqui via JavaScript -->
 
             </tbody>
-       
+
         </table>
         <!-- Adicione mais agendamentos aqui -->
 
@@ -36,34 +36,49 @@
         <p><a href="/sair">Sair</a></p>
 
     </main>
-<script>
-    const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
-    const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
+    <script>
+        const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
+        const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
 
-    fetch('/api/meus-agendamentos')
-        .then(resposta => resposta.json())
-        .then(lista => {
-            const corpo = document.getElementById('lista-agendamentos');
-
-            if (lista.length === 0) {
-                corpo.innerHTML = '<tr><td colspan="6">Você ainda não tem agendamentos.</td></tr>';
-                return;
+        function cancelar(id) {
+            if (confirm('Tem certeza que deseja cancelar este agendamento?')) {
+                fetch('/api/meus-agendamentos/' + id + '/cancelar', { method: 'POST' })
+                    .then(resposta => resposta.json())
+                    .then(resultado => {
+                        if (resultado.sucesso) {
+                            alert('Agendamento cancelado com sucesso!');
+                            location.reload();
+                        } else {
+                            alert('Erro ao cancelar agendamento: ' + resultado.mensagem);
+                        }
+                    });
             }
+        }
+       
+        fetch('/api/meus-agendamentos')
+            .then(resposta => resposta.json())
+            .then(lista => {
+                const corpo = document.getElementById('lista-agendamentos');
 
-            for (const agendamento of lista) {
-                const [ano, mes, dia] = agendamento.data.split('-');
-                const linha = document.createElement('tr');
-                linha.innerHTML =
-                    '<td>' + nomesServico[agendamento.servico] + '</td>' +
-                    '<td>' + nomesBarbeiro[agendamento.barbeiro] + '</td>' +
-                    '<td>' + dia + '/' + mes + '/' + ano + '</td>' +
-                    '<td>' + agendamento.hora + '</td>' +
-                    '<td>' + agendamento.status + '</td>' +
-                    '<td></td>';
-                corpo.appendChild(linha);
-            }
-        });
-</script>
+                if (lista.length === 0) {
+                    corpo.innerHTML = '<tr><td colspan="6">Você ainda não tem agendamentos.</td></tr>';
+                    return;
+                }
+
+                for (const agendamento of lista) {
+                    const [ano, mes, dia] = agendamento.data.split('-');
+                    const linha = document.createElement('tr');
+                    linha.innerHTML =
+                        '<td>' + nomesServico[agendamento.servico] + '</td>' +
+                        '<td>' + nomesBarbeiro[agendamento.barbeiro] + '</td>' +
+                        '<td>' + dia + '/' + mes + '/' + ano + '</td>' +
+                        '<td>' + agendamento.hora + '</td>' +
+                        '<td>' + agendamento.status + '</td>' +
+                        '<td>' + (agendamento.status === 'confirmado' ? '<button type="button" onclick="cancelar(' + agendamento.id + ')">Cancelar</button>' : '') + '</td>';
+                    corpo.appendChild(linha);
+                }
+            });
+    </script>
 
 </body>
 

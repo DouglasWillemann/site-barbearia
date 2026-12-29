@@ -276,6 +276,14 @@ app.get('/api/meus-agendamentos', exigirLogin, (req, res) => {
 
     res.json(lista);
 });
+//Cancelamento de agendamento do usuário logado
+app.post('/api/meus-agendamentos/:id/cancelar', exigirLogin, (req, res) => {
+  db.prepare(
+    "UPDATE agendamentos SET status = 'cancelado' WHERE id = ? AND usuario_id = ? AND  status = 'confirmado'"
+  ).run(req.params.id, req.session.usuarioId);
+
+  res.json({ sucesso: true });
+});
 // 11. Encerra a sessão
 
 app.get('/sair', (req, res) => {
