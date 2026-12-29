@@ -91,7 +91,7 @@ function conferirSenha(senha, guardada) {
 // 4. Permite ler os dados enviados pelos formulários
 
 app.use(express.urlencoded({ extended: true }));
-  
+
 
 
 // 5. Sessão: o "crachá" que mantém o usuário logado entre as páginas
@@ -249,38 +249,64 @@ app.post('/agendar', exigirLogin, (req, res) => {
   const { servico, barbeiro, data, hora } = req.body;
 
   try {
-     db.prepare(
+    db.prepare(
 
-            'INSERT INTO agendamentos (usuario_id, servico, barbeiro, data, hora) VALUES (?, ?, ?, ?, ?)'
+      'INSERT INTO agendamentos (usuario_id, servico, barbeiro, data, hora) VALUES (?, ?, ?, ?, ?)'
 
-        ).run(req.session.usuarioId, servico, barbeiro, data, hora);
+    ).run(req.session.usuarioId, servico, barbeiro, data, hora);
 
 
 
-        res.redirect('/meus-agendamentos.html');
+    res.redirect('/meus-agendamentos.html');
 
-    } catch (erro) {
+  } catch (erro) {
 
-        res.send('Esse horário já está ocupado para esse barbeiro. <a href="/agendamento.html">Escolher outro</a>');
+    res.send('Esse horário já está ocupado para esse barbeiro. <a href="/agendamento.html">Escolher outro</a>');
 
-    }
+  }
 
 });
 
 //entrega os agendamentos do usuário logado
 
 app.get('/api/meus-agendamentos', exigirLogin, (req, res) => {
-    const lista = db.prepare(
-        'SELECT * FROM agendamentos WHERE usuario_id = ? ORDER BY data, hora'
-    ).all(req.session.usuarioId);
+  const lista = db.prepare(
+    'SELECT * FROM agendamentos WHERE usuario_id = ? ORDER BY data, hora'
+  ).all(req.session.usuarioId);
 
-    res.json(lista);
+  res.json(lista);
 });
 //Cancelamento de agendamento do usuário logado
 app.post('/api/meus-agendamentos/:id/cancelar', exigirLogin, (req, res) => {
   db.prepare(
     "UPDATE agendamentos SET status = 'cancelado' WHERE id = ? AND usuario_id = ? AND  status = 'confirmado'"
   ).run(req.params.id, req.session.usuarioId);
+
+  res.json({ sucesso: true });
+});
+
+//Lista todos os agendamentos para o admin
+app.get('/api/admin/agendamentos', exigirAdmin, (req, res) => {
+  const lista = db.prepare(
+    'SELECT agendamentos.*, usuarios.nome AS cliente, usuarios.telefone FROM agendamentos JOIN usuarios ON usuarios.id = agendamentos.usuario_id ORDER BY data, hora'
+  ).all();
+
+  res.json(lista);
+});
+
+//admin conclui agendamento
+app.post('/api/admin/agendamentos/:id/concluir', exigirAdmin, (req, res) => {
+  db.prepare(
+    "UPDATE agendamentos SET status = 'concluido' WHERE id = ? AND status = 'confirmado'"
+  ).run(req.params.id);
+
+  res.json({ sucesso: true });
+});
+// admin cancela agendamento
+app.post('/api/admin/agendamentos/:id/cancelar', exigirAdmin, (req, res) => {
+  db.prepare(
+    "UPDATE agendamentos SET status = 'cancelado' WHERE id = ? AND status = 'confirmado'"
+  ).run(req.params.id);
 
   res.json({ sucesso: true });
 });
