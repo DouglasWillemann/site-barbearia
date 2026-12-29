@@ -36,6 +36,7 @@
             <label for="hora">Hora:</label>
             <select name="hora" id="hora" required>
                 <option value="">Selecione um horário</option>
+                <option value="08:00">08:00</option>
                 <option value="09:00">09:00</option>
                 <option value="10:00">10:00</option>
                 <option value="11:00">11:00</option>
@@ -50,5 +51,20 @@
         </form>
         <p><a href="meus-agendamentos.html">Meus agendamentos</a></p>
     </main>
+    <script>
+
+    const agora = new Date();
+
+    const hoje = agora.getFullYear() + '-' +
+
+        String(agora.getMonth() + 1).padStart(2, '0') + '-' +
+
+        String(agora.getDate()).padStart(2, '0');
+
+
+
+    document.getElementById('data').min = hoje;
+
+</script>
 </body>
 </html>

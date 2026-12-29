@@ -247,7 +247,41 @@ app.post('/login', (req, res) => {
 
 app.post('/agendar', exigirLogin, (req, res) => {
   const { servico, barbeiro, data, hora } = req.body;
+  const servicosPermitidos = ['corte', 'barba', 'combo'];
+  const barbeirosPermitidos = ['joao', 'pedro', 'carlos'];
+  const horariosPermitidos = ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 
+  if (!servicosPermitidos.includes(servico) ||
+    !barbeirosPermitidos.includes(barbeiro) ||
+    !horariosPermitidos.includes(hora) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(data || '')) {
+    return res.send('Dados do agendamento inválidos. <a href="/agendamento.html">Voltar</a>');
+  }
+
+  const [ano, mes, dia] = data.split('-').map(Number);
+  const dataAgendamento = new Date(ano, mes - 1, dia);
+
+  if (dataAgendamento.getFullYear() !== ano ||
+    dataAgendamento.getMonth() !== mes - 1 ||
+    dataAgendamento.getDate() !== dia) {
+    return res.send('Data inválida. <a href="/agendamento.html">Voltar</a>');
+  }
+
+  if (dataAgendamento.getDay() === 0) {
+    return res.send('A barbearia fehc no domingo. <a href="/agendamento.html">Escolher outro dia</a>');
+
+  }
+
+  const agora = new Date();
+  const hoje = agora.getFullYear() + '-' +
+    String(agora.getMonth() + 1).padStart(2, '0') + '-' +
+    String(agora.getDate()).padStart(2, '0');
+  const horaAtual = String(agora.getHours()).padStart(2, '0') + ':' +
+    String(agora.getMinutes()).padStart(2, '0');
+
+  if (data < hoje || (data === hoje && hora <= horaAtual)) {
+    return res.send('Esse horário já passou. <a href="/agendamento.html">Escolher outro</a>');
+  }
   try {
     db.prepare(
 
