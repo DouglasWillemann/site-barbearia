@@ -303,13 +303,13 @@ app.get('/api/admin/agendamentos', exigirAdmin, (req, res) => {
 
   const onde = condicoes.length > 0 ? 'WHERE ' + condicoes.join(' AND ') : '';
 
- const lista = db.prepare(
-  `SELECT agendamentos.*, usuarios.nome AS cliente, usuarios.telefone
+  const lista = db.prepare(
+    `SELECT agendamentos.*, usuarios.nome AS cliente, usuarios.telefone
    FROM agendamentos
    JOIN usuarios ON usuarios.id = agendamentos.usuario_id
    ${onde}
    ORDER BY data, hora`
-).all(...parametros);
+  ).all(...parametros);
   res.json(lista);
 });
 
@@ -329,6 +329,33 @@ app.post('/api/admin/agendamentos/:id/cancelar', exigirAdmin, (req, res) => {
 
   res.json({ sucesso: true });
 });
+
+//lista todo usuarios para o admin
+app.get('/api/admin/usuarios', exigirAdmin, (req, res) => {
+  const lista = db.prepare(
+    'SELECT id, nome, telefone, email, perfil FROM usuarios ORDER BY nome'
+  ).all();
+  res.json(lista);
+});
+// admin exclui usuarios e os agendamentos
+app.post('/api/admin/usuarios/:id/excluir', exigirAdmin, (req, res) => {
+  const id = Number(req.params.id);
+
+  if (id === req.session.usuarioId) {
+    return res.json({ sucesso: false, mensagem: 'Você não pode excluir a si mesmo.' });
+  }
+
+  db.exec('BEGIN');
+  try {
+    db.prepare('DELETE FROM agendamentos WHERE usuario_id = ?').run(id);
+    db.prepare('DELETE FROM usuarios WHERE id = ?').run(id);
+    db.exec('COMMIT');
+  } catch (erro) {
+    db.exec("ROLLBACK");;
+    return res.json({ sucesso: false, mensagem: 'Erro ao excluir usuário.' });
+  }
+  res.json({ sucesso: true });
+})
 // 11. Encerra a sessão
 
 app.get('/sair', (req, res) => {

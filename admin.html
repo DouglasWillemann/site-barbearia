@@ -46,91 +46,154 @@
             </tbody>
         </table>
 
+        <h2>Usuários cadastrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Perfil</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-usuarios">
+
+            </tbody>
+        </table>
+
         <p><a href="/sair">Sair</a></p>
     </main>
 
-<script>
-    const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
-    const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
-    const nomesStatus = { confirmado: 'Confirmado', concluido: 'Concluído', cancelado: 'Cancelado' };
+    <script>
+        const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
+        const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
+        const nomesStatus = { confirmado: 'Confirmado', concluido: 'Concluído', cancelado: 'Cancelado' };
 
-    function alterarStatus(id, acao) {
-        const texto = acao === 'concluir' ? 'Concluir esse agendamento?' : 'Cancelar esse agendamento?';
-        if (!confirm(texto)) return;
+        function alterarStatus(id, acao) {
+            const texto = acao === 'concluir' ? 'Concluir esse agendamento?' : 'Cancelar esse agendamento?';
+            if (!confirm(texto)) return;
 
-        fetch('/api/admin/agendamentos/' + id + '/' + acao, { method: 'POST' })
-            .then(resposta => resposta.json())
-            .then(() => location.reload());
-    }
+            fetch('/api/admin/agendamentos/' + id + '/' + acao, { method: 'POST' })
+                .then(resposta => resposta.json())
+                .then(() => location.reload());
+        }
 
-    function carregarAgendamentos() {
-        const data = document.getElementById('data').value;
-        const barbeiro = document.getElementById('barbeiro').value;
+        function carregarAgendamentos() {
+            const data = document.getElementById('data').value;
+            const barbeiro = document.getElementById('barbeiro').value;
 
-        const parametros = new URLSearchParams();
-        if (data) parametros.set('data', data);
-        if (barbeiro) parametros.set('barbeiro', barbeiro);
+            const parametros = new URLSearchParams();
+            if (data) parametros.set('data', data);
+            if (barbeiro) parametros.set('barbeiro', barbeiro);
 
-        fetch('/api/admin/agendamentos?' + parametros)
-            .then(resposta => resposta.json())
-            .then(lista => {
-                const corpo = document.getElementById('lista-agendamentos');
-                corpo.innerHTML = '';
+            fetch('/api/admin/agendamentos?' + parametros)
+                .then(resposta => resposta.json())
+                .then(lista => {
+                    const corpo = document.getElementById('lista-agendamentos');
+                    corpo.innerHTML = '';
 
-                if (lista.length === 0) {
-                    corpo.innerHTML = '<tr><td colspan="8">Nenhum agendamento encontrado.</td></tr>';
-                    return;
-                }
-
-                for (const agendamento of lista) {
-                    const [ano, mes, dia] = agendamento.data.split('-');
-                    const linha = document.createElement('tr');
-                    const valores = [
-                        agendamento.cliente,
-                        agendamento.telefone,
-                        nomesServico[agendamento.servico],
-                        nomesBarbeiro[agendamento.barbeiro],
-                        dia + '/' + mes + '/' + ano,
-                        agendamento.hora,
-                        nomesStatus[agendamento.status]
-                    ];
-
-                    for (const valor of valores) {
-                        const celula = document.createElement('td');
-                        celula.textContent = valor;
-                        linha.appendChild(celula);
+                    if (lista.length === 0) {
+                        corpo.innerHTML = '<tr><td colspan="8">Nenhum agendamento encontrado.</td></tr>';
+                        return;
                     }
 
-                    const acoes = document.createElement('td');
+                    for (const agendamento of lista) {
+                        const [ano, mes, dia] = agendamento.data.split('-');
+                        const linha = document.createElement('tr');
+                        const valores = [
+                            agendamento.cliente,
+                            agendamento.telefone,
+                            nomesServico[agendamento.servico],
+                            nomesBarbeiro[agendamento.barbeiro],
+                            dia + '/' + mes + '/' + ano,
+                            agendamento.hora,
+                            nomesStatus[agendamento.status]
+                        ];
 
-                    if (agendamento.status === 'confirmado') {
-                        const botaoConcluir = document.createElement('button');
-                        botaoConcluir.type = 'button';
-                        botaoConcluir.textContent = 'Concluir';
-                        botaoConcluir.onclick = () => alterarStatus(agendamento.id, 'concluir');
+                        for (const valor of valores) {
+                            const celula = document.createElement('td');
+                            celula.textContent = valor;
+                            linha.appendChild(celula);
+                        }
 
-                        const botaoCancelar = document.createElement('button');
-                        botaoCancelar.type = 'button';
-                        botaoCancelar.textContent = 'Cancelar';
-                        botaoCancelar.onclick = () => alterarStatus(agendamento.id, 'cancelar');
+                        const acoes = document.createElement('td');
 
-                        acoes.appendChild(botaoConcluir);
-                        acoes.appendChild(botaoCancelar);
+                        if (agendamento.status === 'confirmado') {
+                            const botaoConcluir = document.createElement('button');
+                            botaoConcluir.type = 'button';
+                            botaoConcluir.textContent = 'Concluir';
+                            botaoConcluir.onclick = () => alterarStatus(agendamento.id, 'concluir');
+
+                            const botaoCancelar = document.createElement('button');
+                            botaoCancelar.type = 'button';
+                            botaoCancelar.textContent = 'Cancelar';
+                            botaoCancelar.onclick = () => alterarStatus(agendamento.id, 'cancelar');
+
+                            acoes.appendChild(botaoConcluir);
+                            acoes.appendChild(botaoCancelar);
+                        }
+
+                        linha.appendChild(acoes);
+                        corpo.appendChild(linha);
                     }
+                });
+        }
+        function carregarUsuarios() {
+            fetch('/api/admin/usuarios')
+                .then(resposta => resposta.json())
+                .then(lista => {
+                    const corpo = document.getElementById('lista-usuarios');
+                    corpo.innerHTML = '';
 
-                    linha.appendChild(acoes);
-                    corpo.appendChild(linha);
-                }
-            });
-    }
+                    for (const usuario of lista) {
+                        const linha = document.createElement('tr');
+                        const valores = [
+                            usuario.nome,
+                            usuario.telefone,
+                            usuario.email,
+                            usuario.perfil === 'admin' ? 'Admin' : 'Cliente',
 
-    document.getElementById('filtro').addEventListener('submit', (evento) => {
-        evento.preventDefault();
+                        ];
+
+                        for (const valor of valores) {
+                            const celula = document.createElement('td');
+                            celula.textContent = valor;
+                            linha.appendChild(celula);
+                        }
+                        const acoes = document.createElement('td');
+                        const botaoExcluir = document.createElement('button');
+                        botaoExcluir.type = 'button';
+                        botaoExcluir.textContent = 'Excluir';
+                        botaoExcluir.onclick = () => excluirUsuario(usuario.id, usuario.nome);
+                        acoes.appendChild(botaoExcluir);
+                        linha.appendChild(acoes);
+                        corpo.appendChild(linha);
+                    }
+                });
+        }
+        document.getElementById('filtro').addEventListener('submit', (evento) => {
+            evento.preventDefault();
+            carregarAgendamentos();
+        });
+
+        function excluirUsuario(id, nome) {
+            if (!confirm('Excluir ' + nome + ' e todos os agendamentos dele?')) return;
+
+            fetch('/api/admin/usuarios/' + id + '/excluir', { method: 'POST' })
+                .then(resposta => resposta.json())
+                .then(resultado => {
+                    if (resultado.sucesso) {
+                        location.reload();
+                    } else {
+                        alert(resultado.mensagem);
+                    }
+                });
+        }
+
         carregarAgendamentos();
-    });
-
-    carregarAgendamentos();
-</script>
+        carregarUsuarios();
+    </script>
 </body>
 
 </html>
