@@ -68,157 +68,159 @@ app.use(session({
 
 function exigirLogin(req, res, next) {
 
-  if (!req.session.usuarioId) {
+    if (!req.session.usuarioId) {
 
-    return res.redirect('/login.html');
-
-  }
-  if (req.session.perfil === 'admin') {
-
-    return res.redirect('/agendamento.html');
-
-    next();
-
-  }}
-
-
-
-  function exigirAdmin(req, res, next) {
-
-    if (req.session.perfil !== 'admin') {
-
-      return res.redirect('/login.html');
+        return res.redirect('/login.html');
 
     }
 
     next();
 
+}
+
+
+
+function exigirAdmin(req, res, next) {
+
+    if (!req.session.usuarioId) {
+
+        return res.redirect('/login.html');
+
+    }
+
+    if (req.session.perfil !== 'admin') {
+
+        return res.redirect('/agendamento.html');
+
+    }
+
+    next();
+
+}
+
+
+app.get('/agendamento.html', exigirLogin);
+
+app.get('/meus-agendamentos.html', exigirLogin);
+
+app.get('/admin.html', exigirAdmin);
+
+
+
+// 7. Serve os arquivos desta pasta (html, css...)
+
+app.use(express.static(__dirname));
+
+
+
+// 8. Página inicial manda pro login
+
+app.get('/', (req, res) => {
+
+  res.redirect('/login.html');
+
+});
+
+
+
+// 9. Recebe o cadastro e salva no banco
+
+app.post('/cadastro', (req, res) => {
+
+  const { nome, telefone, email, senha, confirmarSenha } = req.body;
+
+
+
+  if (senha !== confirmarSenha) {
+
+    return res.send('As senhas não conferem. <a href="/cadastro.html">Voltar</a>');
+
   }
 
 
 
-  app.get('/agendamento.html', exigirLogin);
+  try {
 
-  app.get('/meus-agendamentos.html', exigirLogin);
+    db.prepare(
 
-  app.get('/admin.html', exigirAdmin);
+      'INSERT INTO usuarios (nome, telefone, email, senha) VALUES (?, ?, ?, ?)'
+
+    ).run(nome, telefone, email, senha);
+
+    res.redirect('/login.html');
+
+  } catch (erro) {
+
+    res.send('Esse e-mail já está cadastrado. <a href="/cadastro.html">Voltar</a>');
+
+  }
+
+});
 
 
 
-  // 7. Serve os arquivos desta pasta (html, css...)
+// 10. Confere e-mail e senha; se bater, cria a sessão
 
-  app.use(express.static(__dirname));
+app.post('/login', (req, res) => {
+
+  const { email, senha } = req.body;
 
 
 
-  // 8. Página inicial manda pro login
+  const usuario = db.prepare(
 
-  app.get('/', (req, res) => {
+    'SELECT * FROM usuarios WHERE email = ?'
+
+  ).get(email);
+
+
+
+  if (!usuario || usuario.senha !== senha) {
+
+    return res.send('E-mail ou senha incorretos. <a href="/login.html">Voltar</a>');
+
+  }
+
+
+
+  req.session.usuarioId = usuario.id;
+
+  req.session.perfil = usuario.perfil;
+
+
+
+  if (usuario.perfil === 'admin') {
+
+    res.redirect('/admin.html');
+
+  } else {
+
+    res.redirect('/agendamento.html');
+
+  }
+
+});
+
+
+
+// 11. Encerra a sessão
+
+app.get('/sair', (req, res) => {
+
+  req.session.destroy(() => {
 
     res.redirect('/login.html');
 
   });
 
-
-
-  // 9. Recebe o cadastro e salva no banco
-
-  app.post('/cadastro', (req, res) => {
-
-    const { nome, telefone, email, senha, confirmarSenha } = req.body;
+});
 
 
 
-    if (senha !== confirmarSenha) {
+// 12. Liga o servidor na porta 3000
 
-      return res.send('As senhas não conferem. <a href="/cadastro.html">Voltar</a>');
+app.listen(3000, () => {
 
-    }
+  console.log('Servidor rodando em http://localhost:3000');
 
-
-
-    try {
-
-      db.prepare(
-
-        'INSERT INTO usuarios (nome, telefone, email, senha) VALUES (?, ?, ?, ?)'
-
-      ).run(nome, telefone, email, senha);
-
-      res.redirect('/login.html');
-
-    } catch (erro) {
-
-      res.send('Esse e-mail já está cadastrado. <a href="/cadastro.html">Voltar</a>');
-
-    }
-
-  });
-
-
-
-  // 10. Confere e-mail e senha; se bater, cria a sessão
-
-  app.post('/login', (req, res) => {
-
-    const { email, senha } = req.body;
-
-
-
-    const usuario = db.prepare(
-
-      'SELECT * FROM usuarios WHERE email = ?'
-
-    ).get(email);
-
-
-
-    if (!usuario || usuario.senha !== senha) {
-
-      return res.send('E-mail ou senha incorretos. <a href="/login.html">Voltar</a>');
-
-    }
-
-
-
-    req.session.usuarioId = usuario.id;
-
-    req.session.perfil = usuario.perfil;
-
-
-
-    if (usuario.perfil === 'admin') {
-
-      res.redirect('/admin.html');
-
-    } else {
-
-      res.redirect('/agendamento.html');
-
-    }
-
-  });
-
-
-
-  // 11. Encerra a sessão
-
-  app.get('/sair', (req, res) => {
-
-    req.session.destroy(() => {
-
-      res.redirect('/login.html');
-
-    });
-
-  });
-
-
-
-  // 12. Liga o servidor na porta 3000
-
-  app.listen(3000, () => {
-
-    console.log('Servidor rodando em http://localhost:3000');
-
-  });
+});
