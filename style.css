@@ -92,3 +92,183 @@ th {
     max-width: 1100px;
 
 }
+/* TEMA NEON DOURADO*/
+
+:root {
+    --dourado-claro: #ffd54a;
+    --neon: rgba(255, 193, 7, 0.45);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background-color: radial-gradient(circle at top, rgba(255, 193, 7, 0.14), transparent 45%), linear-gradient(180deg, #171717, #0d0d0d);
+}
+
+/*header*/
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 24px;
+    background: rgba(10, 10, 10, 0.88);
+    backdrop-filter: blue(10px);
+    border-bottom: 1px, solid rgba(255, 193, 7, 0.35);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--texto);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.marca img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--dourado-claro);
+    box-shadow: 0 0 16px var(--neon);
+}
+
+.topo nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+}
+
+.topo nav a {
+    padding: 9px 14px;
+    border-radius: 999px;
+}
+
+.top .botao-nav {
+    background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
+    color: #171717;
+    font-weight: bold;
+    box-shadow: 0 0 16px var(--neon);
+}
+
+/*cartao principal*/
+
+main {
+    width: min(580xp, calc(100% - 32px));
+    margin: 40px auto;
+    border-radius: 24px;
+    border-color: rgba(255, 193, 7, 0.45);
+    background: linear-gradient(145deg, rgba(38, 38, 38, 0.96), rgba(18, 18, 18, 0.98));
+    box-shadow: 0 0 36px rgba(255, 193, 7, 0.16), 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.pagina-longa {
+    width: min(1100px, calc(100% - 32px));
+}
+
+.logo-login {
+    display: flex;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    border: 3px solid var(--dourado-claro);
+    box-shadow: 0 0 28px var(--neon);
+}
+
+h1 {
+    text-align: center;
+    margin-top: 8px;
+    text-shadow: 0 0 18px var(--neon);
+}
+
+main > p {
+    text-align: center;
+    color: var(--texto-fraco);
+    margin-bottom: 20px;
+}
+
+/*Campos e botões*/
+
+input, select {
+    padding: 13px;
+    border-radius: 12px;
+    border-color: rgba(255, 193, 7, 0.45);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--dourado-claro);
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2), 0 0 18px var(--neon);
+}
+
+button {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+button:hover {
+    transform: translate(-1px);
+    box-shadow: 0 0 20px var(--neon);
+}
+
+
+/* rodapé footer */
+
+.rodape {
+    margin-top: auto;
+    padding: 28px 16px;
+    text-align: center;
+    background: rgba(10, 10, 10, 0.88);
+    border-top: 1px solid rgba(255, 193, 7, 0.35);
+    color: var(--texto-fraco);
+}
+
+.rodape p:first-child {
+    color: var(--dourado-claro);
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/*Celular*/
+
+@media (max-width: 600px) {
+    .topo {
+        padding: 8px 14px;
+    }
+    .marca {
+        font-size: 15px;
+    }
+    .marca img {
+        width: 42px;
+        height: 42px;
+    }
+    .topo nav a {
+        padding: 8px 10px;
+    }
+    main {
+        margin: 24px auto;
+        padding: 22px;
+    }
+    .logo-login {
+        width: 120px;
+        height: 120px;
+    }
+    th, td {
+        padding: 6px;
+        font-size: 14px
+    }
+}

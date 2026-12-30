@@ -16,18 +16,18 @@
         <form action="/cadastro" method="post">
             <!--PEDI O NOME-->
             <label for="nome">Nome</label>
-            <input type="text" name="nome" id="nome" placeholder="Seu nome" required>
+            <input type="text" name="nome" id="nome" placeholder="Seu nome" minlength="3" autocomplete="name" required>
             <!--PEDI O TELEFONE -->
             <label for="telefone">Telefone</label>
-            <input type="tel" name="telefone" id="telefone" placeholder="(XX) XXXXX-XXXX" required>
+            <input type="tel" name="telefone" id="telefone" placeholder="(XX) XXXXX-XXXX" minlength="10" maxlength="15" inputmode="tel" autocomplete="tel" >
 
             <!--PEDI O E-MAIL-->
             <label for="email">E-mail</label>
-            <input type="email" name="email" id="email" placeholder="seu@email.com" required>
+            <input type="email" name="email" id="email" placeholder="seu@email.com"  autocomplete="email">
 
             <!--PEDI A SENHA-->
             <label for="senha">Senha</label>
-            <input type="password" name="senha" id="senha" placeholder="Sua senha" required>
+            <input type="password" name="senha" id="senha" placeholder="Sua senha" required minlength="6" autocomplete="">
             <!--PEDI A CONFIRMAÇÃO DE SENHA-->
             <label for="confirmarSenha">Confirmar senha</label>
             <input type="password" name="confirmarSenha" id="confirmarSenha" placeholder="Confirme sua senha" required>
@@ -37,5 +37,11 @@
         </form>
         <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
     </main>
+    <footer class="rodape">
+        <p>✂ Barbearia do Careca</p>
+        <p>Segunda a sábado, das 8h às 17h · Domingo fechado</p>
+        <p>Agende seu horário pelo, sem fila e sem espera.</p>
+
+    </footer>
 </body>
 </html>

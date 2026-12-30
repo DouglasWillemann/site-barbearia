@@ -9,6 +9,15 @@
 </head>
 
 <body>
+    <nav>
+
+        <a href="agendamento.html">Agendar</a>
+
+        <a href="meus-agendamentos.html">Meus agendamentos</a>
+
+        <a class="botao-nav" href="/sair">Sair</a>
+
+    </nav>
     <main class="pagina-longa">
         <h1>Meus Agendamentos</h1>
         <p>Aqui estão seus agendamentos:</p>
@@ -36,6 +45,12 @@
         <p><a href="/sair">Sair</a></p>
 
     </main>
+    <footer class="rodape">
+        <p>✂ Barbearia do Careca</p>
+        <p>Segunda a sábado, das 8h às 17h · Domingo fechado</p>
+        <p>Agende seu horário pelo, sem fila e sem espera.</p>
+
+    </footer>
     <script>
         const nomesServico = { corte: 'Corte', barba: 'Barba', combo: 'Combo (corte + barba)' };
         const nomesBarbeiro = { joao: 'João', pedro: 'Pedro', carlos: 'Carlos' };
@@ -54,7 +69,7 @@
                     });
             }
         }
-       
+
         fetch('/api/meus-agendamentos')
             .then(resposta => resposta.json())
             .then(lista => {

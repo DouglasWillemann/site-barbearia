@@ -7,22 +7,40 @@
     <title>Login - Barbearia</title>
 </head>
 <body>
+    <header class="topo">
+        <a class="marca" href="login.html">
+            <img src="imagens/logo.webp" alt="Logo da Barbearia do Careca">
+            <span>Barbearia do Careca</span>
+        </a>
+        <nav>
+            <a href="login.html">Entrar</a>
+            <a class="botao-nav" href="cadastro.html">Cadrastre-se</a>
+        </nav>
+
+    </header>
     <main>
+        <img class="logo-login" src="imagens/logo.webp" alt="Careca, mascote da barbearia">
         <h1>Barbearia do Careca</h1>
         <p>Entre para fazer seu agendamento</p>
         <!--FORMULARIO-->
         <form action="/login" method="post">
             <!--PEDI O E-MAIL-->
             <label for="email">E-mail</label>
-            <input type="email" name="email" id="email" placeholder="seu@email.com" required>
+            <input type="email" name="email" id="email" placeholder="seu@email.com" autocomplete="email" required>
             <!--PEDI A SENHA-->
             <label for="senha">Senha</label>
-            <input type="password" name="senha" id="senha" placeholder="Sua senha" required>
+            <input type="password" name="senha" id="senha" placeholder="Sua senha" autocomplete="current-password" required>
             <!--BOTAO DE ENTRAR-->
             <button type="submit">Entrar</button>
         </form>
         <!--OPÇÃO DE CADASTRO-->
         <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
     </main>
+    <footer class="rodape">
+        <p>✂ Barbearia do Careca</p>
+        <p>Segunda a sábado, das 8h às 17h · Domingo fechado</p>
+        <p>Agende seu horário pelo, sem fila e sem espera.</p>
+
+    </footer>
 </body>
 </html>
