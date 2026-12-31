@@ -277,7 +277,7 @@ app.post('/agendar', exigirLogin, (req, res) => {
   const { servico, barbeiro, data, hora } = req.body;
   const servicosPermitidos = ['corte', 'barba', 'combo'];
   const barbeirosPermitidos = ['joao', 'pedro', 'carlos'];
-  const horariosPermitidos = ['8:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+  const horariosPermitidos = ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
 
   if (!servicosPermitidos.includes(servico) ||
     !barbeirosPermitidos.includes(barbeiro) ||
@@ -296,7 +296,7 @@ app.post('/agendar', exigirLogin, (req, res) => {
   }
 
   if (dataAgendamento.getDay() === 0) {
-    return res.send('A barbearia fehc no domingo. <a href="/agendamento.html">Escolher outro dia</a>');
+    return res.send('A barbearia fecha no domingo. <a href="/agendamento.html">Escolher outro dia</a>');
 
   }
 
