@@ -14,13 +14,13 @@
             <img src="imagens/logo.webp" alt="Logo da Barbearia do Careca">
             <span>Barbearia do Careca</span>
         </a>
-<nav>
+        <nav>
 
-    <a class="botao-nav" href="admin.html">Agenda</a>
+            <a class="botao-nav" href="admin.html">Agenda</a>
 
-    <a class="botao-nav" href="/sair">Sair</a>
+            <a class="botao-nav" href="/sair">Sair</a>
 
-</nav>
+        </nav>
     </header>
     <main class="pagina-longa">
         <h1>Agenda da barbearia</h1>
@@ -40,41 +40,43 @@
             </select>
             <button type="submit">Filtrar</button>
         </form>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Cliente</th>
-                    <th>Telefone</th>
-                    <th>Serviço</th>
-                    <th>Barbeiro</th>
-                    <th>Data</th>
-                    <th>Hora</th>
-                    <th>Status</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody id="lista-agendamentos">
-                <!-- Os agendamentos são preenchidos aqui via JavaScript -->
-            </tbody>
-        </table>
+        <div class="tabela-rolavel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Telefone</th>
+                        <th>Serviço</th>
+                        <th>Barbeiro</th>
+                        <th>Data</th>
+                        <th>Hora</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-agendamentos">
+                    <!-- Os agendamentos são preenchidos aqui via JavaScript -->
+                </tbody>
+            </table>
+        </div>
 
         <h2>Usuários cadastrados</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Telefone</th>
-                    <th>E-mail</th>
-                    <th>Perfil</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody id="lista-usuarios">
+        <div class="tabela-rolavel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                        <th>Perfil</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-usuarios">
 
-            </tbody>
-        </table>
-
+                </tbody>
+            </table>
+        </div>
 
     </main>
     <footer class="rodape">
