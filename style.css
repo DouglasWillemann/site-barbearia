@@ -247,7 +247,9 @@ button:hover {
     box-shadow: 0 0 20px var(--neon);
 }
 
-
+.icone-contato:hover{
+ translate(-3px) → translateY(-3px);
+}
 /* rodapé footer */
 
 .rodape {
