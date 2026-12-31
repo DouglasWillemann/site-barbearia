@@ -225,6 +225,7 @@ button {
     background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
     transition: transform 0.15s, box-shadow 0.15s;
 }
+
 .topo nav a {
     background: rgba(255, 192, 7, 0.08);
     border: 1px solid rgba(255, 193, 7, 0.45);
@@ -235,7 +236,8 @@ button {
     transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.topo nav a:hover, .topo nav a:focus-visible {
+.topo nav a:hover,
+.topo nav a:focus-visible {
 
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 18px var(--neon);
@@ -247,9 +249,10 @@ button:hover {
     box-shadow: 0 0 20px var(--neon);
 }
 
-.icone-contato:hover{
- translate(-3px) → translateY(-3px);
+.icone-contato:hover {
+    transform: translateY(-3px);
 }
+
 /* rodapé footer */
 
 .rodape {
@@ -266,6 +269,7 @@ button:hover {
     font-weight: bold;
     margin-bottom: 6px;
 }
+
 .icones-contato {
     display: flex;
     justify-content: center;
@@ -274,8 +278,8 @@ button:hover {
 }
 
 .icone-contato {
-display: inline-block;
-transition: transform 0.15s;
+    display: inline-block;
+    transition: transform 0.15s;
 }
 
 .icone-contato img {
