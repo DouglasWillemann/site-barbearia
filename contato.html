@@ -14,7 +14,7 @@
             <img src="imagens/logo.webp" alt="Logo da Barbearia do Careca">
             <span>Barbearia do Careca</span>
         </a>
-        <nav>
+        <nav id="nav-principal">
             <a class="botao-nav" href="login.html">Entrar</a>
             <a class="botao-nav" href="cadastro.html">Cadastre-se</a>
         </nav>
@@ -51,6 +51,28 @@
         <p>Agende seu horário pelo site, sem fila e sem espera.</p>
 
     </footer>
+
+    <script>
+        fetch('/api/sessao')
+            .then(resposta => resposta.json())
+            .then(sessao => {
+                const nav = document.getElementById('nav-principal');
+                if (sessao.perfil === 'admin') {
+                    nav.innerHTML = 
+                    '<a class="botao-nav" href="admin.html">Agenda</a>' +
+
+                    '<a class="botao-nav" href="/sair">Sair</a>';
+                    
+                } else if (sessao.logado) {
+                    nav.innerHTML = 
+                    '<a class="botao-nav" href="agendamento.html">Agendar</a>' +
+
+                    '<a class="botao-nav" href="meus-agendamentos.html">Meus agendamentos</a>' +
+
+                    '<a class="botao-nav" href="/sair">Sair</a>';
+                }
+            })
+    </script>
 </body>
 
 </html>

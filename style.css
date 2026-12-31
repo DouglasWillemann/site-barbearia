@@ -249,9 +249,6 @@ button:hover {
     box-shadow: 0 0 20px var(--neon);
 }
 
-.icone-contato:hover {
-    transform: translateY(-3px);
-}
 
 /* rodapé footer */
 
@@ -292,7 +289,7 @@ button:hover {
 }
 
 .icone-contato:hover {
-    transform: translate(-3px);
+    transform: translateY(-3px);
 
 }
 
@@ -331,5 +328,6 @@ button:hover {
     th,
     td {
         padding: 6px;
-        font-size: 14px
+        font-size: 14px;
     }
+}

@@ -418,6 +418,17 @@ app.post('/api/admin/usuarios/:id/excluir', exigirAdmin, (req, res) => {
   }
   res.json({ sucesso: true });
 })
+
+// rota para alterar o contato usuario/visitante
+app.get('/api/sessao', (req, res) => {
+  res.json({
+    logado: Boolean(req.session.usuarioId),
+    perfil: req.session.perfil || null
+  });
+
+});
+
+
 // 11. Encerra a sessão
 
 app.get('/sair', (req, res) => {
